@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Load | RedLine Logistics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #D32F2F;
+            --dark: #121212;
+            --grey: #444;
+            --light-grey: #f4f7f6;
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--light-grey); color: var(--dark); overflow-x: hidden; }
+        body.menu-open { overflow: hidden; }
+
+        /* --- Navigation Fixes --- */
+        nav {
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            padding: 15px 8%; 
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+            position: fixed;
+            width: 100%; 
+            top: 0; 
+            z-index: 3000; /* Higher z-index to stay above everything */
+        }
+        .logo { font-size: 24px; font-weight: 900; color: var(--primary); text-transform: uppercase; z-index: 3100; text-decoration: none; }
+        
+        .nav-links { display: flex; list-style: none; }
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--dark); /* Changed from Red to Dark */
+            margin-left: 25px; 
+            font-weight: 600; 
+            font-size: 14px; 
+            transition: var(--transition); 
+            text-transform: uppercase; 
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a.active-link { color: var(--primary); } /* Only the current page is red */
+
+        .hamburger { display: none; cursor: pointer; font-size: 24px; z-index: 3100; color: var(--dark); }
+
+        /* --- Layout Fixes --- */
+        .page-header {
+            padding: 160px 8% 80px; /* Increased top padding so words aren't covered by Nav */
+            background: var(--dark);
+            color: var(--white);
+            text-align: center;
+        }
+        .page-header h1 { font-size: 2.8rem; margin-bottom: 10px; font-weight: 800; }
+        .page-header p { opacity: 0.8; font-size: 1.1rem; }
+
+        .form-container {
+            max-width: 850px;
+            margin: -60px auto 100px; /* Negative margin pulls it up into the black header */
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+            position: relative;
+            z-index: 100; /* Lower than Nav but higher than background */
+        }
+
+        /* --- Form Elements --- */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .input-group { display: flex; flex-direction: column; }
+        .input-group label { 
+            font-size: 11px; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            margin-bottom: 8px; 
+            color: #888;
+            letter-spacing: 1px;
+        }
+        .input-wrapper { position: relative; }
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 14px;
+        }
+        .input-wrapper input, .input-wrapper select, .input-wrapper textarea {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            background: #fafafa;
+            transition: var(--transition);
+        }
+        .input-wrapper input:focus { border-color: var(--primary); outline: none; background: #fff; }
+
+        .full-width { grid-column: span 2; }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 20px;
+            font-size: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 1px;
+        }
+        .submit-btn:hover { background: #b71c1c; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(211, 47, 47, 0.2); }
+
+        /* --- Mobile Navigation --- */
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-links {
+                position: fixed; right: -100%; top: 0; height: 100vh; width: 100%;
+                background: var(--white); flex-direction: column; justify-content: center;
+                align-items: center; transition: var(--transition); visibility: hidden;
+            }
+            .nav-links.active { right: 0; visibility: visible; }
+            .nav-links li { margin: 15px 0; opacity: 0; transform: translateY(20px); transition: 0.4s ease; }
+            .nav-links.active li { opacity: 1; transform: translateY(0); }
+            .nav-links a { margin-left: 0; font-size: 2rem; font-weight: 800; color: var(--dark); }
+            
+            .page-header { padding: 140px 20px 60px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .form-container { margin: -30px 20px 60px; padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">RedLine</a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="load-board.html">Find Loads</a></li>
+            <li><a href="shipper-post.html" class="active-link">Post Freight</a></li>
+            <li><a href="tracking.html">Track</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Post New Freight</h1>
+        <p>Get instant bids from thousands of verified independent carriers.</p>
+    </header>
+
+    <main class="form-container">
+        <form action="#" onsubmit="event.preventDefault(); alert('Your load has been posted to the RedLine marketplace!');">
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Pickup Location</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" placeholder="City, State" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Delivery Location</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-location-arrow"></i>
+                        <input type="text" placeholder="City, State" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Equipment Type</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-truck"></i>
+                        <select>
+                            <option>Dry Van</option>
+                            <option>Reefer</option>
+                            <option>Flatbed</option>
+                            <option>Step Deck</option>
+                            <option>Power Only</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Weight (LBS)</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-weight-hanging"></i>
+                        <input type="number" placeholder="e.g. 45000">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Pickup Date</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-calendar-alt"></i>
+                        <input type="date" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Target Offer ($)</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-dollar-sign"></i>
+                        <input type="number" placeholder="Enter amount">
+                    </div>
+                </div>
+
+                <div class="input-group full-width">
+                    <label>Cargo Description & Instructions</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-align-left" style="top: 25px;"></i>
+                        <textarea style="height: 120px; padding-top: 15px;" placeholder="Describe your freight, loading requirements, or special handling..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Post Load to Marketplace</button>
+        </form>
+    </main>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        const body = document.body;
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            body.classList.toggle('menu-open');
+            const icon = hamburger.querySelector('i');
+            if(navLinks.classList.contains('active')) {
+                icon.classList.replace('fa-bars', 'fa-times');
+                icon.style.color = "var(--primary)";
+            } else {
+                icon.classList.replace('fa-times', 'fa-bars');
+                icon.style.color = "var(--dark)";
+            }
+        });
+
+        // Close menu if a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                body.classList.remove('menu-open');
+            });
+        });
+    </script>
+</body>
+</html>
